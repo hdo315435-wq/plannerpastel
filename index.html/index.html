@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#f5f3ff" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="파스텔 플래너" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png" />
+  <link rel="icon" type="image/png" sizes="512x512" href="./icon-512.png" />
+  <link rel="apple-touch-icon" href="./icon-512.png" />
+  <link rel="manifest" href="./manifest.json" />
+  <title>파스텔 스터디 플래너</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Noto+Sans+KR:wght@400;500;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --th-bg-start: #f9f8fb;
+      --th-bg-mid: #f4f2f8;
+      --th-bg-end: #eef2f6;
+      --th-soft: #f7f6fa;
+      --th-tint: #ece9f3;
+      --th-border: #dcd6e8;
+      --th-accent: #6d5992;
+      --th-accent-hover: #58467a;
+      --th-accent-mid: #7d68a5;
+      --th-text-deep: #292236;
+      --th-text-mid: #4f4366;
+      --th-shadow: rgba(41, 34, 54, 0.08);
+      --th-surface: #ffffff;
+      --th-input-bg: #faf9fc;
+      --th-ink: #27272a;
+      --th-ink-muted: #71717a;
+    }
+    body.theme-pink {
+      --th-bg-start: #fbf7f8; --th-bg-mid: #f6eff2; --th-bg-end: #f3ecee;
+      --th-soft: #faf5f7; --th-tint: #f0e3e8; --th-border: #e2ccd4;
+      --th-accent: #9e4b6c; --th-accent-hover: #823956; --th-accent-mid: #b35d80;
+      --th-text-deep: #331823; --th-text-mid: #693248; --th-shadow: rgba(51, 24, 35, 0.08);
+      --th-surface: #ffffff; --th-input-bg: #fcf9fa; --th-ink: #292526; --th-ink-muted: #786c70;
+    }
+    body.theme-sky {
+      --th-bg-start: #f6f9fb; --th-bg-mid: #eef4f8; --th-bg-end: #ebf1f6;
+      --th-soft: #f4f8fb; --th-tint: #e2ecf3; --th-border: #cbdbe7;
+      --th-accent: #3e6f94; --th-accent-hover: #2f5878; --th-accent-mid: #4f83aa;
+      --th-text-deep: #172a3a; --th-text-mid: #2f526d; --th-shadow: rgba(23, 42, 58, 0.08);
+      --th-surface: #ffffff; --th-input-bg: #f8fbfd; --th-ink: #1e293b; --th-ink-muted: #64748b;
+    }
+    body.theme-mint {
+      --th-bg-start: #f6faf8; --th-bg-mid: #edf5f0; --th-bg-end: #e9f2ed;
+      --th-soft: #f3f9f5; --th-tint: #dfeee5; --th-border: #c5ddd0;
+      --th-accent: #3b7a5e; --th-accent-hover: #2c6149; --th-accent-mid: #4d9172;
+      --th-text-deep: #152e23; --th-text-mid: #2b5944; --th-shadow: rgba(21, 46, 35, 0.08);
+      --th-surface: #ffffff; --th-input-bg: #f7fbf9; --th-ink: #1e2924; --th-ink-muted: #5c7066;
+    }
+    body.theme-peach {
+      --th-bg-start: #fbf8f5; --th-bg-mid: #f6efe9; --th-bg-end: #f3ece4;
+      --th-soft: #faf6f2; --th-tint: #efe4da; --th-border: #e1d0c0;
+      --th-accent: #9c5b34; --th-accent-hover: #7f4827; --th-accent-mid: #b36c42;
+      --th-text-deep: #331e11; --th-text-mid: #6b3e23; --th-shadow: rgba(51, 30, 17, 0.08);
+      --th-surface: #ffffff; --th-input-bg: #fcfaf8; --th-ink: #292524; --th-ink-muted: #78716c;
+    }
+    body.theme-monochrome {
+      --th-bg-start: #f7f7f7; --th-bg-mid: #efefef; --th-bg-end: #e9e9e9;
+      --th-soft: #f5f5f5; --th-tint: #e5e5e5; --th-border: #d4d4d4;
+      --th-accent: #3f3f46; --th-accent-hover: #27272a; --th-accent-mid: #52525b;
+      --th-text-deep: #18181b; --th-text-mid: #3f3f46; --th-shadow: rgba(24, 24, 27, 0.08);
+      --th-surface: #ffffff; --th-input-bg: #fafafa; --th-ink: #18181b; --th-ink-muted: #71717a;
+    }
+    body.theme-night {
+      --th-bg-start: #0b0c0e; --th-bg-mid: #101215; --th-bg-end: #14171b;
+      --th-soft: #181b20; --th-tint: #22262d; --th-border: rgba(255, 255, 255, 0.16);
+      --th-accent: #e4e4e7; --th-accent-hover: #ffffff; --th-accent-mid: #d4d4d8;
+      --th-text-deep: #f4f4f5; --th-text-mid: #d4d4d8; --th-shadow: rgba(0, 0, 0, 0.45);
+      --th-surface: #14161a; --th-input-bg: #0c0d10; --th-ink: #e4e4e7; --th-ink-muted: #a1a1aa;
+    }
+    body {
+      font-family: 'Noto Sans KR', 'Inter', sans-serif;
+      background: linear-gradient(180deg, var(--th-bg-start) 0%, var(--th-bg-mid) 55%, var(--th-bg-end) 100%);
+      color: var(--th-ink, #27272a);
+      min-height: 100vh;
+      margin: 0;
+      padding-bottom: calc(92px + env(safe-area-inset-bottom, 0px));
+      overflow-x: hidden;
+    }
+    .pastel-scroll::-webkit-scrollbar { width: 5px; height: 5px; }
+    .pastel-scroll::-webkit-scrollbar-thumb { background: rgba(109, 89, 146, 0.28); border-radius: 9999px; }
+    .nav-circle-btn {
+      width: 48px; height: 48px; border-radius: 9999px;
+      display: inline-flex; align-items: center; justify-content: center;
+      background-color: var(--th-soft); border: 1.5px solid var(--th-border);
+      color: var(--th-text-mid); transition: all 0.16s ease;
+    }
+    .nav-circle-btn.is-active {
+      transform: translateY(-3px); background-color: var(--th-accent); border-color: var(--th-accent); color: #ffffff;
+    }
+    body.theme-night .nav-circle-btn.is-active { background-color: #ffffff; border-color: #ffffff; color: #09090b; }
+    .side-page-arrow-btn {
+      width: 34px; height: 54px; border-radius: 9999px;
+      background-color: var(--th-surface); border: 1.5px solid var(--th-border);
+      color: var(--th-text-deep); display: inline-flex; align-items: center; justify-content: center;
+    }
+    #btn-header-profile { width: 40px !important; height: 40px !important; background-color: var(--th-surface) !important; border: 2px solid var(--th-accent) !important; }
+    #header-profile-avatar, #profile-page-avatar { background: linear-gradient(135deg, var(--th-accent-mid), var(--th-accent)) !important; color: #ffffff !important; }
+    body.theme-night .bg-white, body.theme-night .bg-white\/85, body.theme-night .bg-white\/90, body.theme-night .bg-white\/95 {
+      background-color: #161922 !important; color: #f4f4f5 !important; border-color: rgba(255, 255, 255, 0.24) !important;
+    }
+    body.theme-night input, body.theme-night select { background-color: #000000 !important; color: #ffffff !important; border-color: rgba(255, 255, 255, 0.45) !important; }
+    html.a11y-large-text { font-size: 114%; }
+    body.a11y-high-contrast main section > div, body.a11y-high-contrast main header { border-width: 2.5px !important; border-color: var(--th-accent) !important; }
+    body.a11y-one-hand nav[aria-label="페이지 전환"] { bottom: calc(22px + env(safe-area-inset-bottom, 0px)); }
+    #app-settings-modal > div, #page-android-a11y > div, #page-saved-photos > div { background-color: #ffffff !important; border-color: #e4e4e7 !important; color: #18181b !important; }
+    body.theme-night #app-settings-modal > div, body.theme-night #page-android-a11y > div, body.theme-night #page-saved-photos > div { background-color: #14161a !important; border-color: rgba(255, 255, 255, 0.2) !important; color: #f4f4f5 !important; }
+  </style>
+</head>
+<body>
+  <div id="toast-box" class="hidden fixed bottom-20 left-1/2 -translate-x-1/2 z-50 px-4 py-2 rounded-2xl bg-purple-900 text-white text-xs font-bold shadow-lg"></div>
+
+  <main class="w-full max-w-2xl mx-auto px-3 sm:px-5 pt-3 sm:pt-5 space-y-3">
+    <div class="flex items-center justify-end gap-2">
+      <button type="button" id="btn-header-profile" aria-label="내 프로필 열기" class="relative w-9 h-9 rounded-full flex items-center justify-center shrink-0">
+        <span id="header-profile-avatar" class="w-7 h-7 rounded-full text-xs font-black flex items-center justify-center overflow-hidden">나</span>
+      </button>
+      <button type="button" id="btn-header-settings" aria-label="설정 열기" class="w-9 h-9 rounded-full bg-white border border-purple-200 flex items-center justify-center shrink-0">⚙</button>
+    </div>
+
+    <div id="app-settings-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/35">
+      <div class="w-full max-w-sm bg-white border border-zinc-200 rounded-3xl p-4 shadow-xl space-y-4 max-h-[88vh] overflow-y-auto">
+        <div class="flex items-center justify-between pb-2 border-b border-zinc-100">
+          <span class="text-sm font-black">설정</span>
+          <button type="button" id="btn-close-settings-modal" class="px-2.5 py-1 rounded-xl bg-zinc-100 text-xs font-extrabold">닫기</button>
+        </div>
+        <div class="space-y-1.5">
+          <div class="text-[11px] font-extrabold text-zinc-500">테마 선택</div>
+          <div class="grid grid-cols-1 gap-1.5">
+            <button type="button" data-select-theme="lavender" class="app-theme-btn flex items-center justify-between px-3 py-2 rounded-2xl border border-zinc-200 bg-zinc-50"><span class="text-xs font-bold">소프트 라벤더 (기본)</span><span class="theme-check-badge text-[11px] font-black">적용됨</span></button>
+            <button type="button" data-select-theme="pink" class="app-theme-btn flex items-center justify-between px-3 py-2 rounded-2xl border border-zinc-200 bg-zinc-50"><span class="text-xs font-bold">체리블라썸 핑크</span><span class="theme-check-badge hidden text-[11px] font-black">적용됨</span></button>
+            <button type="button" data-select-theme="sky" class="app-theme-btn flex items-center justify-between px-3 py-2 rounded-2xl border border-zinc-200 bg-zinc-50"><span class="text-xs font-bold">클라우드 스카이</span><span class="theme-check-badge hidden text-[11px] font-black">적용됨</span></button>
+            <button type="button" data-select-theme="mint" class="app-theme-btn flex items-center justify-between px-3 py-2 rounded-2xl border border-zinc-200 bg-zinc-50"><span class="text-xs font-bold">프레시 민트</span><span class="theme-check-badge hidden text-[11px] font-black">적용됨</span></button>
+            <button type="button" data-select-theme="peach" class="app-theme-btn flex items-center justify-between px-3 py-2 rounded-2xl border border-zinc-200 bg-zinc-50"><span class="text-xs font-bold">살구 피치 크림</span><span class="theme-check-badge hidden text-[11px] font-black">적용됨</span></button>
+            <button type="button" data-select-theme="monochrome" class="app-theme-btn flex items-center justify-between px-3 py-2 rounded-2xl border border-zinc-200 bg-zinc-50"><span class="text-xs font-bold">차콜 무채색</span><span class="theme-check-badge hidden text-[11px] font-black">적용됨</span></button>
+            <button type="button" data-select-theme="night" class="app-theme-btn flex items-center justify-between px-3 py-2 rounded-2xl border border-zinc-700 bg-zinc-900 text-white"><span class="text-xs font-bold">미드나잇 밤모드</span><span class="theme-check-badge hidden text-[11px] font-black">적용됨</span></button>
+          </div>
+        </div>
+        <div class="pt-3 border-t border-zinc-100 space-y-2">
+          <button type="button" id="btn-open-saved-photos-page" class="w-full flex items-center justify-between px-3.5 py-2.5 rounded-2xl border border-zinc-200 bg-zinc-50">
+            <span class="text-left"><span class="block text-xs font-extrabold">기록 사진 모음</span><span class="block text-[10px] text-zinc-500">저장된 기록 사진 보기 및 삭제</span></span>
+            <span id="settings-saved-photos-count" class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-zinc-100 border">0장</span>
+          </button>
+          <button type="button" id="btn-open-android-a11y-page" class="w-full flex items-center justify-between px-3.5 py-2.5 rounded-2xl border border-zinc-200 bg-zinc-50">
+            <span class="text-left"><span class="block text-xs font-extrabold">안드로이드 · 모바일 접근성</span><span class="block text-[10px] text-zinc-500">홈 화면 추가 · 큰 글씨 · 진동 · 화면 유지</span></span>
+            <span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-zinc-100 border">설정</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <header id="main-app-header" class="bg-white/85 border border-purple-100 rounded-3xl px-4 py-3.5 flex items-center justify-between gap-2">
+      <div class="flex items-baseline gap-2">
+        <h1 class="text-lg font-black">오늘 할일</h1>
+        <span id="header-date-badge" class="text-xs font-extrabold text-pink-600 bg-pink-50 border border-pink-200 px-2.5 py-0.5 rounded-full">00월00일</span>
+      </div>
+      <div class="flex items-center gap-1.5">
+        <button type="button" id="btn-page1-view-history" class="px-2.5 py-1.5 rounded-2xl bg-purple-50 border border-purple-200 text-xs font-extrabold">기록함</button>
+        <button type="button" id="btn-page1-save-plan" class="px-3 py-1.5 rounded-2xl bg-purple-600 text-white text-xs font-black">저장</button>
+      </div>
+    </header>
+
+    <section id="page-1" class="page-section space-y-4">
+      <div class="bg-white/90 border border-purple-100 rounded-3xl p-4 space-y-2">
+        <label class="block text-xs font-black">오늘의 목표</label>
+        <input type="text" id="today-goal-input" placeholder="오늘의 목표를 적어보세요" class="w-full px-3.5 py-2.5 rounded-2xl bg-purple-50/70 border border-purple-200 text-xs font-bold" />
+      </div>
+      <div class="bg-white/90 border border-purple-100 rounded-3xl p-4 space-y-3">
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-black">공부 통합 스톱워치</span>
+          <span id="integrated-stopwatch-status" class="text-[11px] font-extrabold text-slate-400">대기 중</span>
+        </div>
+        <div class="flex flex-wrap items-center justify-between gap-3 bg-purple-50 border border-purple-100 rounded-2xl px-4 py-3">
+          <div id="timer-display" class="text-3xl font-black tabular-nums">00:00:00</div>
+          <div class="flex items-center gap-1.5">
+            <button type="button" id="btn-timer-toggle" class="px-4 py-2 rounded-xl bg-purple-600 text-white text-xs font-black">시작</button>
+            <button type="button" id="btn-timer-reset" class="px-3 py-2 rounded-xl bg-white border border-purple-200 text-xs font-extrabold">초기화</button>
+            <button type="button" id="btn-timer-save-log" class="px-3 py-2 rounded-xl bg-pink-200 text-pink-950 text-xs font-black">기록</button>
+          </div>
+        </div>
+      </div>
+      <div class="bg-white/90 border border-purple-100 rounded-3xl p-4 space-y-3">
+        <div class="flex items-center justify-between text-xs font-black">
+          <span id="achievement-count-text">달성률 (0/0)</span>
+          <span id="achievement-percent-badge" class="px-2.5 py-0.5 rounded-full bg-pink-100 text-pink-900">0%</span>
+        </div>
+        <div class="w-full h-2.5 rounded-full bg-purple-100 overflow-hidden"><div id="achievement-progress-bar" class="h-full rounded-full bg-purple-500" style="width: 0%;"></div></div>
+        <form id="todo-add-form" class="flex flex-wrap sm:flex-nowrap items-center gap-2">
+          <select id="todo-subject-select" class="px-2.5 py-2 rounded-2xl bg-purple-50 border border-purple-200 text-xs font-extrabold"></select>
+          <input type="time" id="todo-time-input" class="px-2.5 py-2 rounded-2xl bg-purple-50 border border-purple-200 text-xs font-extrabold" />
+          <input type="text" id="todo-text-input" placeholder="할 일을 입력하세요" class="flex-1 min-w-[140px] px-3.5 py-2 rounded-2xl bg-purple-50/60 border border-purple-200 text-xs font-semibold" />
+          <button type="submit" class="px-4 py-2 rounded-2xl bg-purple-600 text-white text-xs font-black">추가</button>
+        </form>
+        <div class="space-y-2">
+          <div id="pending-todo-list" class="space-y-1.5"></div>
+          <div id="completed-todo-list" class="space-y-1.5 pt-2 border-t border-purple-100"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="page-2" class="page-section hidden space-y-4">
+      <div class="bg-white/90 border border-purple-100 rounded-3xl p-4 space-y-4">
+        <div class="flex items-center justify-between">
+          <h2 class="text-base font-black">과목별 집중 타이머</h2>
+          <span id="page2-total-time-badge" class="px-3 py-1 rounded-full bg-purple-100 text-xs font-black">총 0분</span>
+        </div>
+        <div id="subject-study-breakdown" class="space-y-2.5"></div>
+      </div>
+    </section>
+
+    <section id="page-3" class="page-section hidden space-y-4">
+      <div class="bg-white/90 border border-purple-100 rounded-3xl p-4 space-y-3">
+        <h2 class="text-base font-black">공부 누적 & 달성 통계</h2>
+        <div class="bg-purple-50 border border-purple-200 rounded-2xl p-3">
+          <div class="text-xs font-extrabold">지금까지의 총 누적 공부 시간</div>
+          <div id="lifetime-total-time" class="text-xl font-black mt-1">0시간 0분</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="page-4" class="page-section hidden space-y-4">
+      <div class="bg-white/90 border border-purple-100 rounded-3xl p-4 space-y-3">
+        <div class="flex items-center justify-between">
+          <h2 id="cal-year-month-title" class="text-base font-black">2026년 12월</h2>
+          <span id="cal-selected-date-pill" class="px-3 py-1 rounded-full bg-pink-100 text-xs font-extrabold">00월00일</span>
+        </div>
+        <div id="calendar-days-grid" class="grid grid-cols-7 gap-2"></div>
+        <div id="cal-selected-day-todos" class="space-y-1.5"></div>
+      </div>
+    </section>
+
+    <section id="page-5" class="page-section hidden space-y-4">
+      <div class="bg-white/90 border border-purple-100 rounded-3xl p-4 space-y-3">
+        <div class="flex items-center justify-between">
+          <h2 class="text-base font-black">D-Day & 장기 프로젝트</h2>
+          <span id="page5-project-count-badge" class="px-3 py-1 rounded-full bg-pink-100 text-xs font-black">0개 진행중</span>
+        </div>
+        <form id="page5-add-project-form" class="flex gap-2">
+          <input type="text" id="page5-project-title-input" placeholder="프로젝트명 입력" class="flex-1 px-3 py-2 rounded-xl border text-xs font-bold" />
+          <input type="date" id="page5-project-date-input" class="px-2.5 py-2 rounded-xl border text-xs font-extrabold" />
+          <button type="submit" class="px-3.5 py-2 rounded-xl bg-purple-600 text-white text-xs font-black">+ 등록</button>
+        </form>
+        <div id="page5-projects-list" class="space-y-2.5"></div>
+      </div>
+    </section>
+
+    <section id="page-profile" class="page-section hidden space-y-4">
+      <div class="bg-white/90 border border-purple-100 rounded-3xl p-4 space-y-3">
+        <div class="flex items-center justify-between">
+          <h2 class="text-base font-black">내 프로필</h2>
+          <button type="button" id="btn-profile-back" class="px-3 py-1.5 rounded-2xl bg-purple-100 text-xs font-black">← 돌아가기</button>
+        </div>
+        <div id="profile-page-avatar" class="w-16 h-16 rounded-full text-xl font-black flex items-center justify-center">나</div>
+      </div>
+    </section>
+
+    <section id="page-saved-photos" class="page-section hidden space-y-4">
+      <div class="bg-white/90 border border-zinc-200 rounded-3xl p-4 space-y-3">
+        <div class="flex items-center justify-between">
+          <h2 class="text-base font-black">기록 사진 모음</h2>
+          <button type="button" id="btn-photos-page-back" class="px-3 py-1.5 rounded-2xl bg-zinc-100 text-xs font-black">← 돌아가기</button>
+        </div>
+        <div id="saved-photos-page-grid" class="grid grid-cols-2 gap-3"></div>
+      </div>
+    </section>
+
+    <section id="page-android-a11y" class="page-section hidden space-y-4">
+      <div class="bg-white/90 border border-zinc-200 rounded-3xl p-4 space-y-3">
+        <div class="flex items-center justify-between">
+          <h2 class="text-base font-black">안드로이드 · 모바일 접근성</h2>
+          <button type="button" id="btn-android-a11y-back" class="px-3 py-1.5 rounded-2xl bg-zinc-100 text-xs font-black">← 돌아가기</button>
+        </div>
+        <p class="text-xs text-zinc-600">Chrome 우측 상단 [⋮] → [홈 화면에 추가]를 누르면 노란 시계 아이콘 앱으로 바로 설치됩니다.</p>
+      </div>
+    </section>
+  </main>
+
+  <button type="button" id="btn-side-prev-page" style="top: 50%; transform: translateY(-50%);" class="side-page-arrow-btn fixed left-1.5 z-40">‹</button>
+  <button type="button" id="btn-side-next-page" style="top: 50%; transform: translateY(-50%);" class="side-page-arrow-btn fixed right-1.5 z-40">›</button>
+
+  <nav aria-label="페이지 전환" style="bottom: calc(12px + env(safe-area-inset-bottom, 0px));" class="fixed left-1/2 -translate-x-1/2 z-40 bg-white/95 border border-purple-200 shadow-lg rounded-full px-4 py-2 flex items-center gap-3">
+    <button type="button" data-page="1" class="nav-circle-btn is-active">1</button>
+    <button type="button" data-page="2" class="nav-circle-btn">2</button>
+    <button type="button" data-page="3" class="nav-circle-btn">3</button>
+    <button type="button" data-page="4" class="nav-circle-btn">4</button>
+    <button type="button" data-page="5" class="nav-circle-btn">5</button>
+  </nav>
+
+  <script>
+    (function () {
+      try {
+        if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
+          navigator.serviceWorker.register('./sw.js').catch(() => {});
+        }
+      } catch (_) {}
+      const STORAGE_KEY = 'pastel_study_planner_v1';
+      let state = { currentPage: 1, previousPage: 1, appTheme: 'lavender', subjects: [{ id: 'subj-1', name: '콘티', colorKey: 'lavender' }, { id: 'subj-2', name: '원화', colorKey: 'pink' }], todos: [], studyLogs: [], projects: [], savedImageRecords: [], goalsByDate: {}, selectedDate: new Date().toISOString().slice(0, 10) };
+      try { const raw = localStorage.getItem(STORAGE_KEY); if (raw) state = { ...state, ...JSON.parse(raw) }; } catch (_) {}
+      function saveState() { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (_) {} }
+      function switchPage(p) {
+        if (typeof p === 'number') state.previousPage = p;
+        state.currentPage = p; saveState();
+        document.querySelectorAll('.page-section').forEach((s) => s.classList.add('hidden'));
+        document.getElementById('page-' + p)?.classList.remove('hidden');
+        document.querySelectorAll('.nav-circle-btn').forEach((b) => b.classList.toggle('is-active', String(b.dataset.page) === String(p)));
+        render();
+      }
+      function render() {
+        Object.keys(state).forEach(() => {});
+        document.body.className = 'theme-' + (state.appTheme || 'lavender');
+        const today = new Date().toISOString().slice(0, 10);
+        document.getElementById('header-date-badge').textContent = today.slice(5).replace('-', '월') + '일';
+        document.getElementById('todo-subject-select').innerHTML = state.subjects.map((s) => '<option value="' + s.id + '">' + s.name + '</option>').join('');
+        const tList = state.todos.filter((t) => t.dateKey === today);
+        const done = tList.filter((t) => t.completed).length;
+        const pct = tList.length ? Math.round((done / tList.length) * 100) : 0;
+        document.getElementById('achievement-count-text').textContent = '달성률 (' + done + '/' + tList.length + ')';
+        document.getElementById('achievement-percent-badge').textContent = pct + '%';
+        document.getElementById('achievement-progress-bar').style.width = pct + '%';
+        document.getElementById('pending-todo-list').innerHTML = tList.filter((t) => !t.completed).map((t) => '<div class="flex justify-between p-2 rounded-xl bg-purple-50 text-xs font-bold"><label><input type="checkbox" data-tog="' + t.id + '"> ' + t.text + '</label><button data-del="' + t.id + '" class="text-rose-600">삭제</button></div>').join('');
+        document.getElementById('completed-todo-list').innerHTML = tList.filter((t) => t.completed).map((t) => '<div class="flex justify-between p-2 rounded-xl bg-emerald-50 text-xs font-bold line-through text-slate-400"><label><input type="checkbox" checked data-tog="' + t.id + '"> ' + t.text + '</label><button data-del="' + t.id + '" class="text-rose-600">삭제</button></div>').join('');
+      }
+      window.addEventListener('DOMContentLoaded', () => {
+        document.querySelectorAll('.nav-circle-btn').forEach((b) => b.addEventListener('click', () => switchPage(Number(b.dataset.page))));
+        document.getElementById('btn-side-prev-page')?.addEventListener('click', () => switchPage((Number(state.currentPage) || 1) <= 1 ? 5 : (Number(state.currentPage) || 1) - 1));
+        document.getElementById('btn-side-next-page')?.addEventListener('click', () => switchPage((Number(state.currentPage) || 1) >= 5 ? 1 : (Number(state.currentPage) || 1) + 1));
+        document.getElementById('btn-header-settings')?.addEventListener('click', () => document.getElementById('app-settings-modal')?.classList.remove('hidden'));
+        document.getElementById('btn-close-settings-modal')?.addEventListener('click', () => document.getElementById('app-settings-modal')?.classList.add('hidden'));
+        document.getElementById('btn-header-profile')?.addEventListener('click', () => switchPage('profile'));
+        document.getElementById('btn-profile-back')?.addEventListener('click', () => switchPage(state.previousPage || 1));
+        document.getElementById('btn-photos-page-back')?.addEventListener('click', () => switchPage(state.previousPage || 1));
+        document.getElementById('btn-android-a11y-back')?.addEventListener('click', () => switchPage(state.previousPage || 1));
+        document.querySelectorAll('[data-select-theme]').forEach((b) => b.addEventListener('click', () => { state.appTheme = b.dataset.selectTheme; saveState(); render(); }));
+        document.getElementById('btn-open-saved-photos-page')?.addEventListener('click', () => { document.getElementById('app-settings-modal')?.classList.add('hidden'); switchPage('saved-photos'); });
+        document.getElementById('btn-open-android-a11y-page')?.addEventListener('click', () => { document.getElementById('app-settings-modal')?.classList.add('hidden'); switchPage('android-a11y'); });
+        document.getElementById('todo-add-form')?.addEventListener('submit', (e) => {
+          e.preventDefault();
+          const inp = document.getElementById('todo-text-input');
+          if (!inp.value.trim()) return;
+          state.todos.push({ id: 't-' + Date.now(), dateKey: new Date().toISOString().slice(0, 10), text: inp.value.trim(), completed: false });
+          inp.value = ''; saveState(); render();
+        });
+        document.addEventListener('change', (e) => { if (e.target.dataset.tog) { const item = state.todos.find((x) => x.id === e.target.dataset.tog); if (item) { item.completed = e.target.checked; saveState(); render(); } } });
+        document.addEventListener('click', (e) => { if (e.target.dataset.del) { state.todos = state.todos.filter((x) => x.id !== e.target.dataset.del); saveState(); render(); } });
+        switchPage(Number(state.currentPage) || 1);
+      });
+    })();
+  </script>
+</body>
+</html>

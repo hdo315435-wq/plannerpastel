@@ -1,0 +1,25 @@
+{
+  "name": "파스텔 스터디 플래너",
+  "short_name": "파스텔 플래너",
+  "description": "파스텔 스터디 플래너 · 할 일 · 타이머 · 통계 · 캘린더 · D-Day",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f9f8fb",
+  "theme_color": "#f5f3ff",
+  "icons": [
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
